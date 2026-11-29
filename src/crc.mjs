@@ -1,4 +1,4 @@
-// CRC-32 (IEEE 802.3) used to checksum every WAL record and SSTable block.
+// CRC-32 (IEEE 802.3) used to checksum every WAL record.
 // A torn write at the tail of the WAL is detected here and truncated on recovery.
 
 const TABLE = new Uint32Array(256);

@@ -2,8 +2,11 @@
 
 A log-structured merge-tree (LSM) storage engine, built from scratch in pure
 Node.js. No dependencies, no API keys, no network. The same architecture that
-powers RocksDB, LevelDB, and Cassandra, implemented end to end in about 1,500
-lines you can actually read.
+powers RocksDB, LevelDB, and Cassandra, implemented end to end in about 1,300
+lines (tests and tools included) that you can actually read.
+
+For the full design (file formats, write and read paths, compaction rules,
+tradeoffs, and limitations), see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What it does
 
@@ -42,7 +45,7 @@ Requires Node.js 20 or newer. No install step: there are no dependencies.
 ```sh
 npm run demo    # narrated run: writes, snapshots, compaction, bloom filter,
                 # crash recovery, torn WAL repair, range scan (about 10 seconds)
-npm test        # 8 tests, including a 3,000-operation oracle test and a real
+npm test        # 9 tests, including a 3,000-operation oracle test and a real
                 # child-process crash test
 npm run bench   # 20k writes, 20k random reads, full scan, with timings
 ```
